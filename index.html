@@ -1,11 +1,187 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Stargazers log</title>
-  </head>
-  <body>
-    <h1>Stargazers log</h1>
-    <p>A log of the repositories I've starred.</p>
-  </body>
-</html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>База материалов</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--text:#202938;--muted:#6b7280;--line:#e5e9f0;--accent:#315efb;--accent2:#eaf0ff;--danger:#dc3545;--shadow:0 12px 40px #17255418}
+[data-theme="dark"]{--bg:#111827;--panel:#1f2937;--text:#edf2f7;--muted:#aab4c3;--line:#374151;--accent:#8098ff;--accent2:#303d64;--danger:#ff737d;--shadow:0 12px 40px #0005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{height:70px;position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 28px;box-shadow:0 2px 12px #00000008}
+.brand{font-size:17px;font-weight:750;white-space:nowrap;margin-right:8px}.top-actions{display:flex;align-items:center;gap:10px;flex:1}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 15px;font-weight:600}
+.primary{background:var(--accent);color:white}.secondary{background:var(--accent2);color:var(--accent)}.icon-btn{background:transparent;color:var(--text);font-size:19px;padding:8px 10px}
+.search-wrap{position:relative;max-width:440px;flex:1}.search-wrap input{width:100%;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);outline:none}.search-wrap:before{content:"⌕";position:absolute;left:13px;top:5px;font-size:24px;color:var(--muted)}
+nav{display:flex;align-items:center;gap:5px}nav button{background:transparent;color:var(--muted)}nav button.active{background:var(--accent2);color:var(--accent)}
+main{max-width:1600px;margin:28px auto;padding:0 28px 34px}.page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.page-head h1{font-size:23px;margin:0}.sub{color:var(--muted);margin-top:4px}
+.table-shell{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{padding:14px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.045em;color:var(--muted);background:var(--bg);font-weight:700}
+th.sort{cursor:pointer;user-select:none}th.sort:hover{color:var(--accent)}th .arrow{margin-left:5px}
+tr:last-child td{border-bottom:0}.article{font-weight:700}.date{color:var(--muted);font-size:12px;white-space:nowrap}.snippet{max-height:74px;overflow:hidden;white-space:pre-wrap}.empty-kk{background:#fff0f0!important;color:#b42332;border-radius:6px;padding:8px;min-height:38px}[data-theme="dark"] .empty-kk{background:#512b32!important;color:#ff9aa2}
+.row-actions{text-align:center}.edit-btn{padding:7px 10px;background:var(--accent2);color:var(--accent);font-size:17px}
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:17px 3px;color:var(--muted)}.pages{display:flex;gap:5px}.pages button{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:7px 11px}.pages button.current{background:var(--accent);color:white;border-color:var(--accent)}.pages button:disabled{opacity:.4;cursor:not-allowed}
+.empty-state{text-align:center;padding:55px 20px;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:#10182888;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}.overlay.show{display:flex}
+.modal{background:var(--panel);color:var(--text);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:16px;box-shadow:var(--shadow);padding:24px}
+.modal.wide{width:min(950px,100%)}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.modal-head h2{font-size:20px;margin:0}.close{background:transparent;color:var(--muted);font-size:23px;padding:0 5px}
+.field{margin:15px 0}.field label{display:block;font-weight:650;margin-bottom:7px}.field input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+.editor{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}.toolbar{display:flex;gap:4px;padding:7px;border-bottom:1px solid var(--line);flex-wrap:wrap}.toolbar button{padding:6px 10px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.editable{min-height:155px;max-height:330px;overflow:auto;padding:12px;outline:none;white-space:pre-wrap}.editable:empty:before{content:attr(data-placeholder);color:var(--muted)}
+.modal-actions{display:flex;align-items:center;gap:9px;justify-content:flex-end;margin-top:22px}.spacer{flex:1}.danger{background:#fff0f0;color:#bd2635}[data-theme="dark"] .danger{background:#512b32;color:#ff9aa2}
+.results-list{max-height:55vh;overflow:auto}.result{padding:13px;border-bottom:1px solid var(--line);cursor:pointer}.result:hover{background:var(--accent2)}.result strong{display:block;margin-bottom:4px}.result small{color:var(--muted)}
+.status{font-size:12px;color:var(--muted);margin-left:8px}.hidden{display:none!important}
+@media(max-width:900px){header{padding:0 14px;gap:8px}.brand{display:none}main{padding:0 12px}th,td{padding:10px 8px;font-size:12px}table{min-width:850px}.table-shell{overflow-x:auto}.search-wrap{max-width:none}}
+@media(max-width:560px){header{height:auto;min-height:64px;flex-wrap:wrap;padding:9px 12px}.top-actions{order:2;flex-basis:100%}nav{margin-left:auto}.page-head{align-items:flex-start;gap:10px}.page-head h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">База материалов</div>
+  <div class="top-actions">
+    <button class="primary" id="addBtn">＋ Добавить</button>
+    <div class="search-wrap"><input id="searchInput" type="search" placeholder="Поиск по артикулу и тексту…" aria-label="Поиск"></div>
+  </div>
+  <nav><button id="homeNav" class="active">Главная</button><button id="archiveNav">Архив</button></nav>
+  <button class="icon-btn" id="themeBtn" title="Переключить тему" aria-label="Переключить тему">☾</button>
+</header>
+<main>
+  <div class="page-head"><div><h1 id="pageTitle">Материалы</h1><div class="sub" id="countLabel">Загрузка…</div></div><span class="status" id="connectionStatus"></span></div>
+  <div class="table-shell">
+    <table>
+      <colgroup><col style="width:14%"><col style="width:15%"><col style="width:25%"><col style="width:25%"><col style="width:15%"><col style="width:6%"></colgroup>
+      <thead><tr>
+        <th class="sort" data-sort="article">Артикул <span class="arrow"></span></th>
+        <th class="sort" data-sort="created">Создан <span class="arrow"></span></th>
+        <th class="sort" data-sort="ru">Русский <span class="arrow"></span></th>
+        <th class="sort" data-sort="kk">Казахский <span class="arrow"></span></th>
+        <th class="sort" data-sort="updated">Изменен <span class="arrow"></span></th>
+        <th> </th>
+      </tr></thead>
+      <tbody id="tableBody"><tr><td colspan="6" class="empty-state">Загрузка данных…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pagination"><span id="pageInfo"> </span><div class="pages" id="pages"></div></div>
+</main>
+
+<div class="overlay" id="editOverlay"><section class="modal wide">
+  <div class="modal-head"><h2 id="editTitle">Новый материал</h2><button class="close" data-close="editOverlay">×</button></div>
+  <div class="field" id="articleField"><label for="articleInput">Артикул</label><input id="articleInput" placeholder="Введите артикул"></div>
+  <div class="field"><label>Текст на русском</label><div class="editor"><div class="toolbar" data-for="ruEditor"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="insertUnorderedList">• Список</button><button data-cmd="removeFormat">Очистить формат</button></div><div class="editable" id="ruEditor" contenteditable="true" data-placeholder="Введите текст на русском…"></div></div></div>
+  <div class="field" id="kkField"><label>Текст на казахском</label><div class="editor"><div class="toolbar" data-for="kkEditor"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="insertUnorderedList">• Список</button><button data-cmd="removeFormat">Очистить формат</button></div><div class="editable" id="kkEditor" contenteditable="true" data-placeholder="Введите текст на казахском…"></div></div></div>
+  <div class="modal-actions"><button class="danger hidden" id="archiveBtn">В архив</button><button class="secondary" id="cancelBtn">Отмена</button><button class="primary" id="saveBtn">Сохранить</button></div>
+</section></div>
+
+<div class="overlay" id="searchOverlay"><section class="modal">
+  <div class="modal-head"><h2>Результаты поиска</h2><button class="close" data-close="searchOverlay">×</button></div>
+  <div class="results-list" id="searchResults"></div>
+</section></div>
+<iframe name="gsFrame" id="gsFrame" class="hidden"></iframe>
+
+<script>
+/*
+  ВСТАВЬТЕ URL развернутого веб-приложения Google Apps Script в API_URL.
+  Подробнее — в файле README.txt.
+*/
+const API_URL = "https://script.google.com/macros/s/AKfycbzeWOcrEHavHTCbTz9garjlY8p2_RiLgOfhYkJVahmY85f4lY06u4CewDnxDGlrsH3D/exec";
+const PAGE_SIZE = 50;
+let items=[], page=1, sortKey="created", sortDir=-1, currentView="home", editingId=null, searchTimer=null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeHtml = html => {
+ const doc=new DOMParser().parseFromString(String(html||""),"text/html");
+ const allowed=new Set(["B","STRONG","I","EM","U","P","BR","DIV","UL","OL","LI","BLOCKQUOTE","H1","H2","H3"]);
+ const walk=node=>{[...node.childNodes].forEach(child=>{
+   if(child.nodeType===1){if(!allowed.has(child.tagName)){child.replaceWith(...child.childNodes);return}
+     [...child.attributes].forEach(a=>child.removeAttribute(a.name));walk(child);
+   }else if(child.nodeType!==3)child.remove();
+ })};walk(doc.body);return doc.body.innerHTML;
+};
+const plain = html => {const d=document.createElement("div");d.innerHTML=safeHtml(html);return d.textContent||d.innerText||""};
+const dateText = v => v ? new Date(v).toLocaleString("ru-RU",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}) : "—";
+function setStatus(t){$("connectionStatus").textContent=t}
+function jsonp(params){
+ return new Promise((resolve,reject)=>{
+  const cb="gs_cb_"+Math.random().toString(36).slice(2);
+  const script=document.createElement("script"); const timer=setTimeout(()=>{cleanup();reject(new Error("Истекло время ожидания ответа Google Sheets"))},20000);
+  function cleanup(){clearTimeout(timer);delete window[cb];script.remove()}
+  window[cb]=data=>{cleanup();resolve(data)};
+  script.onerror=()=>{cleanup();reject(new Error("Не удалось подключиться к Google Apps Script"))};
+  script.src=API_URL+"?"+new URLSearchParams({...params,callback:cb}).toString();document.body.appendChild(script);
+ });
+}
+async function loadItems(){
+ if(!API_URL.startsWith("https://script.google.com/")){setStatus("Не настроено подключение");items=[];render();return}
+ setStatus("Синхронизация…");
+ try{const data=await jsonp({action:"list"});if(!data.ok)throw new Error(data.error||"Ошибка чтения");
+ items=data.items||[];setStatus("Синхронизировано");render();}
+ catch(e){setStatus("Ошибка подключения");$("tableBody").innerHTML=`<tr><td colspan="6" class="empty-state">${esc(e.message)}. Проверьте URL и доступ веб-приложения.</td></tr>`;}
+}
+function visibleItems(){return items.filter(x=>currentView==="archive"?x.archived:!x.archived)}
+function sortedItems(){const a=[...visibleItems()];a.sort((x,y)=>{let A=x[sortKey]??"",B=y[sortKey]??"";if(sortKey==="created"||sortKey==="updated"){A=new Date(A).getTime()||0;B=new Date(B).getTime()||0;return (A-B)*sortDir}return String(A).localeCompare(String(B),"ru",{numeric:true,sensitivity:"base"})*sortDir});return a}
+function render(){
+ $("pageTitle").textContent=currentView==="archive"?"Архив":"Материалы";
+ $("homeNav").classList.toggle("active",currentView==="home");$("archiveNav").classList.toggle("active",currentView==="archive");
+ const all=sortedItems(), total=all.length, pages=Math.max(1,Math.ceil(total/PAGE_SIZE));page=Math.min(page,pages);
+ $("countLabel").textContent=`Всего: ${total} · На странице: ${Math.min(PAGE_SIZE,Math.max(0,total-(page-1)*PAGE_SIZE))}`;
+ document.querySelectorAll("th[data-sort]").forEach(th=>th.querySelector(".arrow").textContent=th.dataset.sort===sortKey?(sortDir===1?"↑":"↓"):"");
+ const rows=all.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+ $("tableBody").innerHTML=rows.length?rows.map(x=>`<tr>
+ <td class="article">${esc(x.article)}</td><td class="date">${esc(dateText(x.created))}</td>
+ <td><div class="snippet">${safeHtml(x.ru)}</div></td>
+ <td>${plain(x.kk).trim()?`<div class="snippet">${safeHtml(x.kk)}</div>`:`<div class="empty-kk">Нет перевода</div>`}</td>
+ <td class="date">${esc(dateText(x.updated))}</td>
+ <td class="row-actions"><button class="edit-btn" data-edit="${esc(x.id)}" title="Редактировать">✎</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty-state">${currentView==="archive"?"Архив пуст":"Материалы пока не добавлены"}</td></tr>`;
+ $("pageInfo").textContent=total?`Страница ${page} из ${pages}`:"Нет записей";
+ $("pages").innerHTML=`<button data-page="${page-1}" ${page<=1?"disabled":""}>‹</button>`+Array.from({length:pages},(_,i)=>i+1).filter(n=>n===1||n===pages||Math.abs(n-page)<=2).map(n=>`<button data-page="${n}" class="${n===page?"current":""}">${n}</button>`).join("")+`<button data-page="${page+1}" ${page>=pages?"disabled":""}>›</button>`;
+}
+function openModal(id=null){
+ editingId=id;const x=id?items.find(i=>i.id===id):null;
+ $("editTitle").textContent=x?"Редактировать материал":"Добавить материал";
+ $("articleField").classList.toggle("hidden",!!x);$("articleInput").value=x?.article||"";
+ $("ruEditor").innerHTML=safeHtml(x?.ru||"");$("kkEditor").innerHTML=safeHtml(x?.kk||"");
+ $("kkField").classList.toggle("hidden",!x);
+ $("archiveBtn").classList.toggle("hidden",!x);$("archiveBtn").textContent=x?.archived?"Восстановить из архива":"В архив";
+ $("saveBtn").textContent="Сохранить";$("editOverlay").classList.add("show");
+}
+function closeModal(id){$(id).classList.remove("show")}
+function submitAction(payload){
+ if(!API_URL.startsWith("https://script.google.com/")){alert("Сначала настройте API_URL в HTML-файле.");return}
+ const form=document.createElement("form");form.method="POST";form.action=API_URL;form.target="gsFrame";form.acceptCharset="UTF-8";
+ Object.entries(payload).forEach(([k,v])=>{const input=document.createElement("input");input.type="hidden";input.name=k;input.value=typeof v==="string"?v:JSON.stringify(v);form.appendChild(input)});
+ document.body.appendChild(form);form.submit();form.remove();
+ setStatus("Сохранение…");closeModal("editOverlay");
+ window.addEventListener("message",function handler(ev){if(ev.data?.type!=="gs-result")return;window.removeEventListener("message",handler);if(ev.data.ok){setStatus("Сохранено");loadItems()}else{setStatus("Ошибка сохранения");alert(ev.data.error||"Не удалось сохранить данные")}},{once:false});
+ setTimeout(()=>{if($("connectionStatus").textContent==="Сохранение…")loadItems()},2500);
+}
+$("addBtn").onclick=()=>openModal();$("cancelBtn").onclick=()=>closeModal("editOverlay");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+$("homeNav").onclick=()=>{currentView="home";page=1;render()};$("archiveNav").onclick=()=>{currentView="archive";page=1;render()};
+$("themeBtn").onclick=()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";$("themeBtn").textContent=dark?"☀":"☾";localStorage.setItem("materials-theme",dark?"dark":"light")};
+const savedTheme=localStorage.getItem("materials-theme");if(savedTheme){document.documentElement.dataset.theme=savedTheme;$("themeBtn").textContent=savedTheme==="dark"?"☀":"☾"}
+document.querySelectorAll("th[data-sort]").forEach(th=>th.onclick=()=>{if(sortKey===th.dataset.sort)sortDir*=-1;else{sortKey=th.dataset.sort;sortDir=1}page=1;render()});
+$("pages").onclick=e=>{const b=e.target.closest("button[data-page]");if(!b||b.disabled)return;page=Number(b.dataset.page);render();window.scrollTo({top:0,behavior:"smooth"})};
+$("tableBody").onclick=e=>{const b=e.target.closest("[data-edit]");if(b)openModal(b.dataset.edit)};
+document.querySelectorAll(".toolbar button").forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.cmd,false,null)});
+$("saveBtn").onclick=()=>{
+ const ru=safeHtml($("ruEditor").innerHTML.trim()),kk=safeHtml($("kkEditor").innerHTML.trim());
+ if(!editingId&&!$("articleInput").value.trim()){alert("Введите артикул.");return}
+ if(!plain(ru).trim()){alert("Введите текст на русском языке.");return}
+ submitAction(editingId?{action:"update",id:editingId,ru,kk}:{action:"add",article:$("articleInput").value.trim(),ru});
+};
+$("archiveBtn").onclick=()=>{const x=items.find(i=>i.id===editingId);if(x)submitAction({action:"archive",id:editingId,archived:!x.archived})};
+$("searchInput").addEventListener("input",()=>{
+ clearTimeout(searchTimer);const q=$("searchInput").value.trim().toLocaleLowerCase("ru");
+ if(!q){closeModal("searchOverlay");return}
+ searchTimer=setTimeout(()=>{const found=items.filter(x=>[x.article,plain(x.ru),plain(x.kk)].join(" ").toLocaleLowerCase("ru").includes(q));
+ $("searchResults").innerHTML=found.length?found.slice(0,100).map(x=>`<div class="result" data-result="${esc(x.id)}"><strong>${esc(x.article)} ${x.archived?"· Архив":""}</strong><small>${esc(plain(x.ru).slice(0,180))}</small></div>`).join(""):`<div class="empty-state">Ничего не найдено</div>`;
+ $("searchOverlay").classList.add("show");
+ },220);
+});
+$("searchResults").onclick=e=>{const r=e.target.closest("[data-result]");if(!r)return;const x=items.find(i=>i.id===r.dataset.result);if(x){currentView=x.archived?"archive":"home";page=Math.floor(sortedItems().findIndex(i=>i.id===x.id)/PAGE_SIZE)+1;closeModal("searchOverlay");render();openModal(x.id)}};
+$("searchOverlay").addEventListener("click",e=>{if(e.target===$("searchOverlay"))closeModal("searchOverlay")});
+$("editOverlay").addEventListener("click",e=>{if(e.target===$("editOverlay"))closeModal("editOverlay")});
+loadItems();
+</script>
+</body></html>
